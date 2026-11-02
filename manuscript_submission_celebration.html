@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duke CER Lab - Manuscript Submission Celebration!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dukeNavy: '#001A57',
+                        dukeBlue: '#00539B',
+                        dukeSky: '#0096D6',
+                        dukeLightBg: '#F3F5F9',
+                        chocDark: '#2C1609',
+                        chocMid: '#4A2810',
+                        chocLight: '#6B3C18',
+                        foilSilver: '#D8DFE8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #ffffff 0%, #a5f3fc 50%, #ffffff 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+        .choc-shadow {
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4), 0 10px 15px -5px rgba(0, 0, 0, 0.2);
+        }
+        .choc-square {
+            background: linear-gradient(135deg, #5c3214 0%, #3a1e0a 100%);
+            box-shadow: inset 3px 3px 5px rgba(255, 255, 255, 0.2), inset -4px -4px 6px rgba(0, 0, 0, 0.7), 2px 2px 5px rgba(0, 0, 0, 0.3);
+            transition: all 0.15s ease;
+        }
+        .choc-square:hover:not(.revealed) {
+            transform: scale(1.03) translateZ(5px);
+            filter: brightness(1.15);
+        }
+        .choc-square.revealed {
+            background: #fef3c7 !important;
+            box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.25) !important;
+            border: 1px solid rgba(180, 83, 9, 0.3);
+        }
+        .choc-square.revealed-mine {
+            background: #ef4444 !important;
+            box-shadow: inset 0 0 10px #7f1d1d !important;
+            border: 1px solid #dc2626;
+            animation: shake 0.3s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        .foil-wrapper {
+            background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 25%, #f8fafc 50%, #64748b 75%, #cbd5e1 100%);
+            background-size: 200% 200%;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+        }
+        canvas#confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body class="bg-dukeLightBg text-slate-800 min-h-screen flex flex-col font-sans selection:bg-dukeSky selection:text-white">
+    <canvas id="confettiCanvas"></canvas>
+
+    <header class="bg-dukeNavy text-white shadow-lg border-b-4 border-dukeSky relative z-10">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Duke CER Lab Snowflake Circuit SVG Icon -->
+                <div class="w-12 h-12 rounded-full bg-white/10 p-1.5 flex items-center justify-center border border-white/20 shadow-inner">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current text-cyan-300" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Central Book -->
+                        <path d="M 40 45 Q 50 42 50 48 Q 50 42 60 45 L 60 55 Q 50 52 50 58 Q 50 52 40 55 Z" fill="#0096D6" stroke="#FFFFFF" stroke-width="2"/>
+                        <line x1="50" y1="48" x2="50" y2="58" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <!-- Circuit Rays -->
+                        <line x1="50" y1="38" x2="50" y2="15" /><circle cx="50" cy="15" r="3" fill="#0096D6" />
+                        <line x1="50" y1="62" x2="50" y2="85" /><circle cx="50" cy="85" r="3" fill="#0096D6" />
+                        <line x1="38" y1="50" x2="15" y2="50" /><circle cx="15" cy="50" r="3" fill="#0096D6" />
+                        <line x1="62" y1="50" x2="85" y2="50" /><circle cx="85" cy="50" r="3" fill="#0096D6" />
+                        <!-- Diagonal Circuit Branches -->
+                        <line x1="40" y1="40" x2="22" y2="22" /><circle cx="22" cy="22" r="2.5" fill="#FFFFFF" />
+                        <line x1="60" y1="40" x2="78" y2="22" /><circle cx="78" cy="22" r="2.5" fill="#FFFFFF" />
+                        <line x1="40" y1="60" x2="22" y2="78" /><circle cx="22" cy="78" r="2.5" fill="#FFFFFF" />
+                        <line x1="60" y1="60" x2="78" y2="78" /><circle cx="78" cy="78" r="2.5" fill="#FFFFFF" />
+                        <!-- Inner nodes -->
+                        <line x1="50" y1="25" x2="42" y2="20" /><circle cx="42" cy="20" r="2" fill="#0096D6" />
+                        <line x1="50" y1="25" x2="58" y2="20" /><circle cx="58" cy="20" r="2" fill="#0096D6" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                        Duke CER Lab
+                        <span class="text-xs bg-dukeSky text-dukeNavy font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Celebration Station</span>
+                    </h1>
+                    <p class="text-xs text-cyan-200">Computing Education Research Laboratory • Duke University</p>
+                </div>
+            </div>
+
+            <!-- Header Action Controls -->
+            <div class="flex items-center gap-3">
+                <button id="audioToggleBtn" onclick="toggleAudio()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white font-medium flex items-center gap-2 border border-white/10 transition">
+                    <span id="audioIcon">🔊</span> <span id="audioText">Sound FX: ON</span>
+                </button>
+                <button id="editDetailsHeaderBtn" onclick="showSetupSection()" class="hidden px-3 py-1.5 rounded-lg bg-dukeSky hover:bg-cyan-400 text-xs text-dukeNavy font-bold flex items-center gap-1.5 shadow transition">
+                    ✏️ <span>Edit Manuscript</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 flex flex-col items-center justify-center relative">
+        
+        <!-- Step 1: Initial Prompt Card (Shown First) -->
+        <div id="setupSection" class="w-full text-center max-w-xl bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/80 my-4 relative overflow-hidden transition-all duration-500">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-dukeSky/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-dukeBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dukeNavy/5 text-dukeNavy text-xs font-semibold mb-4 border border-dukeNavy/10">
+                <span>🎓 Duke CER Lab Celebration Station</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-black text-dukeNavy tracking-tight leading-tight mb-2 font-serif">
+                Did you submit a manuscript?
+            </h2>
+            <p class="text-slate-600 text-sm mb-6 max-w-md mx-auto">
+                Enter your paper details below to generate your custom Duke CER Lab celebratory experience and chocolate bar!
+            </p>
+
+            <form onsubmit="handleInitialSubmit(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs font-bold text-dukeNavy uppercase tracking-wider mb-1">
+                        Manuscript Title <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="inputTitle" required placeholder="e.g. Student Mental Models in CS1" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-dukeSky focus:border-transparent transition shadow-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-dukeNavy uppercase tracking-wider mb-1">
+                            Number of Pages <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="inputPages" required placeholder="e.g. 10 pages" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-dukeSky focus:border-transparent transition shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-dukeNavy uppercase tracking-wider mb-1">
+                            Target Venue <span class="text-slate-400 font-normal">(Optional)</span>
+                        </label>
+                        <input type="text" id="inputVenue" placeholder="e.g. SIGCSE 2027" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-dukeSky focus:border-transparent transition shadow-sm">
+                    </div>
+                </div>
+
+                <div class="pt-3">
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-dukeNavy to-dukeBlue hover:from-dukeBlue hover:to-dukeSky text-white font-extrabold text-lg sm:text-xl rounded-2xl shadow-xl transform active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                        <span>🚀</span> <span class="shimmer-text">I submitted my manuscript!</span> <span>🎉</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Step 2: Submission Hero Card (Revealed after submission) -->
+        <div id="heroSection" class="hidden w-full text-center max-w-2xl bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200/80 my-4 relative overflow-hidden transition-all duration-500">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-dukeSky/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-dukeBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dukeNavy/5 text-dukeNavy text-xs font-semibold mb-6 border border-dukeNavy/10">
+                <span>🎓 Research Milestone Unlocked</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-black text-dukeNavy tracking-tight leading-tight mb-4 font-serif">
+                Manuscript Submitted!
+            </h2>
+            
+            <p class="text-slate-600 text-base sm:text-lg mb-6 max-w-lg mx-auto">
+                Congratulations on finishing your draft! Unwrap your custom Duke CER Lab Chocolate Bar below!
+            </p>
+
+            <!-- Dynamic Manuscript Details Display -->
+            <div id="heroDetails" class="mb-8 p-5 bg-slate-50 border border-slate-200 rounded-2xl text-left text-sm max-w-md mx-auto shadow-inner">
+                <div id="heroTitleWrapper" class="mb-2">
+                    <span class="text-[11px] font-extrabold text-dukeSky uppercase tracking-wider block">Manuscript Title</span>
+                    <span id="displayTitle" class="font-bold text-dukeNavy text-base sm:text-lg leading-snug"></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 pt-2 border-t border-slate-200/80 mt-2">
+                    <div id="heroPagesWrapper">
+                        <span class="font-semibold text-slate-500">Length:</span>
+                        <span id="displayPages" class="font-bold text-dukeNavy"></span>
+                    </div>
+                    <div id="heroVenueWrapper" class="hidden">
+                        <span class="font-semibold text-slate-500">Venue:</span>
+                        <span id="displayVenue" class="font-bold text-dukeNavy"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="submitBtn" onclick="triggerCelebration()" class="px-6 py-3.5 bg-gradient-to-r from-dukeNavy to-dukeBlue hover:from-dukeBlue hover:to-dukeSky text-white font-extrabold text-base rounded-xl shadow-lg transform active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <span>🎉 Burst More Confetti!</span>
+                </button>
+                <button onclick="showSetupSection()" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition flex items-center justify-center gap-1.5">
+                    ✏️ <span>Enter Another Manuscript</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="chocolateSection" class="hidden w-full max-w-xl mx-auto my-8 transform opacity-0 transition-all duration-700">
+            
+            <!-- Chocolate Control Bar & Minesweeper Stats -->
+            <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-200 mb-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl font-bold">
+                            🍫
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-sm">Chocolate Sweeper</h3>
+                            <p class="text-xs text-slate-500">Uncover safe chocolate, avoid spicy chili mines! 🌶️</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button id="unwrapBtn" onclick="peelWrapper()" class="px-3 py-1.5 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white rounded-lg shadow transition">
+                             Peel Foil
+                        </button>
+                        <button onclick="resetMinesweeper()" class="px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg transition flex items-center gap-1">
+                            <span>🔄 New Game</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Minesweeper Game Dashboard -->
+                <div class="flex flex-wrap items-center justify-between gap-3 text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                    <!-- Difficulty Selector -->
+                    <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200">
+                        <button onclick="setDifficulty('easy')" id="diffEasy" class="px-2 py-1 rounded text-[11px] font-bold bg-dukeNavy text-white">6x8</button>
+                        <button onclick="setDifficulty('medium')" id="diffMedium" class="px-2 py-1 rounded text-[11px] font-medium text-slate-600 hover:bg-slate-100">8x10</button>
+                        <button onclick="setDifficulty('hard')" id="diffHard" class="px-2 py-1 rounded text-[11px] font-medium text-slate-600 hover:bg-slate-100">10x12</button>
+                    </div>
+
+                    <!-- Mines Count & Timer -->
+                    <div class="flex items-center gap-3 font-mono font-bold">
+                        <div class="bg-amber-950 text-amber-400 px-2.5 py-1 rounded-md border border-amber-900/50 flex items-center gap-1">
+                            <span>💣</span>
+                            <span id="minesLeftCount">08</span>
+                        </div>
+                        <button onclick="resetMinesweeper()" id="faceStatusBtn" class="text-xl hover:scale-110 transition">😊</button>
+                        <div class="bg-amber-950 text-amber-400 px-2.5 py-1 rounded-md border border-amber-900/50 flex items-center gap-1">
+                            <span>⏱️</span>
+                            <span id="timerDisplay">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Mode Toggle Button (Mobile Flag vs Dig) -->
+                    <button id="modeToggleBtn" onclick="toggleFlagMode()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1.5 shadow transition">
+                        <span id="modeIcon">⛏️</span>
+                        <span id="modeText">Dig Mode</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Outer Bar Container -->
+            <div class="relative w-full aspect-[4/5] sm:aspect-[4/4.5] bg-chocDark rounded-3xl p-4 sm:p-6 choc-shadow overflow-hidden border-4 border-amber-950/60 select-none">
+                
+                <!-- Inner Chocolate Minesweeper Grid -->
+                <div id="chocolateGrid" class="w-full h-full grid gap-1.5 p-2 bg-amber-950/40 rounded-2xl border border-amber-800/30 overflow-hidden">
+                    <!-- JS renders board grid cells here -->
+                </div>
+
+                <!-- Foil Wrapper Overlay -->
+                <div id="foilOverlay" role="button" tabindex="0" aria-label="Peel the silver foil wrapper" title="Click anywhere to peel the foil" class="foil-wrapper absolute inset-0 z-20 rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-4 border-slate-300 shadow-2xl cursor-pointer">
+                    <!-- Top Foil Branding -->
+                    <div class="flex items-start justify-between">
+                        <div class="bg-dukeNavy text-white p-3 rounded-xl shadow-md border border-dukeSky/40">
+                            <div class="text-[10px] font-bold text-cyan-300 uppercase tracking-wider">Official Duke CER Lab</div>
+                            <div class="text-base font-black tracking-tight">Minesweeper Dark Chocolate</div>
+                        </div>
+                        <div class="w-12 h-12 bg-white/80 rounded-full p-2 shadow border border-slate-200 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full stroke-dukeNavy fill-none" stroke-width="3">
+                                <circle cx="50" cy="50" r="40" stroke="#00539B" stroke-width="4"/>
+                                <path d="M 35 45 Q 50 42 50 48 Q 50 42 65 45 L 65 55 Q 50 52 50 58 Q 50 52 35 55 Z" fill="#0096D6"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Center Foil Title -->
+                    <div class="text-center my-auto py-4 bg-white/85 backdrop-blur-md rounded-2xl border border-white p-4 shadow-lg">
+                        <div class="text-xs font-black uppercase text-dukeNavy tracking-widest mb-1">Commemorative Edition</div>
+                        <h4 class="text-2xl sm:text-3xl font-black text-dukeNavy font-serif leading-tight">CHOCO-SWEEPER</h4>
+                        
+                        <!-- Dynamic Details display on Wrapper -->
+                        <div id="wrapperDetails" class="mt-3 pt-3 border-t border-slate-300 text-xs text-slate-800">
+                            <div id="wrapperTitle" class="font-extrabold text-dukeNavy text-sm sm:text-base line-clamp-2 mb-1"></div>
+                            <div class="flex items-center justify-center gap-3 text-[11px] font-semibold text-slate-600">
+                                <span id="wrapperPages"></span>
+                                <span id="wrapperVenue"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Foil Prompt -->
+                    <div class="text-center bg-dukeNavy/90 text-white py-2.5 px-4 rounded-xl shadow border border-white/20">
+                        <p class="text-xs font-bold tracking-wide flex items-center justify-center gap-2">
+                            <span>✨ Click "Peel Foil" to unwrap & play!</span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Eaten All / Game Won Celebration Banner -->
+            <div id="emptyBarBanner" class="hidden mt-6 p-4 bg-emerald-500 text-white rounded-2xl shadow-lg text-center animate-bounce">
+                <h4 class="font-black text-lg">🎉 Master Sweeper! You cleared the entire bar!</h4>
+                <p class="text-xs text-emerald-100">Zero spicy chili bites! Time to celebrate with your co-authors!</p>
+            </div>
+
+            <!-- Game Over Banner -->
+            <div id="gameOverBanner" class="hidden mt-6 p-4 bg-red-600 text-white rounded-2xl shadow-lg text-center">
+                <h4 class="font-black text-lg">🌶️ Ouch! You bit into a spicy chili mine!</h4>
+                <p class="text-xs text-red-100 mb-3">Don't worry, every researcher hits a setback. Try again!</p>
+                <button onclick="resetMinesweeper()" class="px-4 py-2 bg-white text-red-700 font-bold text-xs rounded-xl shadow hover:bg-slate-100 transition">
+                    🔄 Play Again
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="customizeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">⚙️</span>
+                    <h3 class="text-xl font-bold text-dukeNavy">Customize Celebration</h3>
+                </div>
+                <button onclick="closeCustomizeModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1">✕</button>
+            </div>
+
+            <p class="text-xs text-slate-500 mb-6">
+                Update or customize the manuscript title, page count, or venue displayed on your bar and celebration card.
+            </p>
+
+            <form id="customForm" onsubmit="saveCustomization(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Manuscript Title</label>
+                    <input type="text" id="modalInputTitle" placeholder="e.g. LLM Interaction Paradigms in CS Education" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-dukeSky focus:border-transparent">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Number of Pages</label>
+                        <input type="text" id="modalInputPages" placeholder="e.g. 10 pages" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-dukeSky focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Target Venue</label>
+                        <input type="text" id="modalInputVenue" placeholder="e.g. SIGCSE 2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-dukeSky focus:border-transparent">
+                    </div>
+                </div>
+
+                <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="clearCustomization()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50 transition">
+                        Clear & Hide All
+                    </button>
+                    <button type="submit" class="flex-1 px-4 py-2.5 rounded-xl bg-dukeNavy hover:bg-dukeBlue text-white text-xs font-bold shadow transition">
+                        Save Details
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 relative z-10 mt-auto">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                © 2026 <strong>Duke CER Lab</strong> • Computing Education Research
+            </div>
+            <div class="text-slate-400">
+                Celebrating academic achievements, one manuscript at a time. 💙
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const sfx = {
+            enabled: true,
+            ctx: null,
+
+            init: function() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            playFanfare: function() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach(function(freq, idx) {
+                    const osc = sfx.ctx.createOscillator();
+                    const gain = sfx.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+                    gain.gain.setValueAtTime(0.25, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.4);
+
+                    osc.connect(gain);
+                    gain.connect(sfx.ctx.destination);
+
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.4);
+                });
+            },
+
+            playPeel: function() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const bufferSize = this.ctx.sampleRate * 0.25;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1400, now);
+                filter.Q.setValueAtTime(2.5, now);
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(sfx.ctx.destination);
+
+                noise.start(now);
+            },
+
+            playCrunch: function() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.exponentialRampToValueAtTime(35, now + 0.09);
+
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+                osc.connect(gain);
+                gain.connect(sfx.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.09);
+            },
+
+            playExplosion: function() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const bufferSize = this.ctx.sampleRate * 0.4;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(300, now);
+                filter.frequency.linearRampToValueAtTime(50, now + 0.4);
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.5, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                noise.start(now);
+            },
+
+            playFlag: function() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(900, now + 0.05);
+
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.05);
+            }
+        };
+
+        function toggleAudio() {
+            sfx.enabled = !sfx.enabled;
+            const icon = document.getElementById('audioIcon');
+            const text = document.getElementById('audioText');
+            if (sfx.enabled) {
+                icon.innerText = '🔊';
+                text.innerText = 'Sound FX: ON';
+                sfx.playCrunch();
+            } else {
+                icon.innerText = '🔇';
+                text.innerText = 'Sound FX: OFF';
+            }
+        }
+
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const dukeColors = ['#001A57', '#00539B', '#0096D6', '#FFFFFF', '#38BDF8', '#F59E0B', '#E2E8F0'];
+
+        function createConfettiBurst(x, y, count) {
+            count = count || 120;
+            const startX = x || window.innerWidth / 2;
+            const startY = y || window.innerHeight / 2;
+
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 18 + 6;
+                particles.push({
+                    x: startX,
+                    y: startY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    color: dukeColors[Math.floor(Math.random() * dukeColors.length)],
+                    size: Math.random() * 8 + 6,
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.2,
+                    gravity: 0.35,
+                    drag: 0.96,
+                    opacity: 1,
+                    shape: Math.random() > 0.3 ? 'rect' : 'circle'
+                });
+            }
+
+            if (!animFrameId) {
+                updateConfetti();
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.vx *= p.drag;
+                p.vy *= p.drag;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.vRot;
+                p.opacity -= 0.008;
+
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.fillStyle = p.color;
+
+                if (p.shape === 'rect') {
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            if (particles.length > 0) {
+                animFrameId = requestAnimationFrame(updateConfetti);
+            } else {
+                animFrameId = null;
+            }
+        }
+
+        /* ----------------------------------------------------
+           MINESWEEPER GAME LOGIC & STATE
+        ---------------------------------------------------- */
+        const gameConfig = {
+            easy: { rows: 8, cols: 6, mines: 8 },
+            medium: { rows: 10, cols: 8, mines: 15 },
+            hard: { rows: 12, cols: 10, mines: 22 }
+        };
+
+        const state = {
+            isUnwrapped: false,
+            difficulty: 'easy',
+            rows: 8,
+            cols: 6,
+            mines: 8,
+            flagsCount: 0,
+            board: [],
+            gameStarted: false,
+            gameOver: false,
+            gameWon: false,
+            flagMode: false,
+            timerSeconds: 0,
+            timerInterval: null,
+            customData: {
+                title: '',
+                pages: '',
+                venue: ''
+            }
+        };
+
+        function handleInitialSubmit(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('inputTitle').value.trim();
+            const pages = document.getElementById('inputPages').value.trim();
+            const venue = document.getElementById('inputVenue').value.trim();
+
+            state.customData = { title: title, pages: pages, venue: venue };
+            applyCustomizationUI();
+
+            // Transition from Setup prompt to Celebration view
+            document.getElementById('setupSection').classList.add('hidden');
+            document.getElementById('heroSection').classList.remove('hidden');
+            document.getElementById('editDetailsHeaderBtn').classList.remove('hidden');
+
+            triggerCelebration();
+        }
+
+        function showSetupSection() {
+            document.getElementById('setupSection').classList.remove('hidden');
+            document.getElementById('heroSection').classList.add('hidden');
+            document.getElementById('chocolateSection').classList.add('hidden');
+            document.getElementById('editDetailsHeaderBtn').classList.add('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function applyCustomizationUI() {
+            const d = state.customData;
+
+            const displayTitle = document.getElementById('displayTitle');
+            const wrapperTitle = document.getElementById('wrapperTitle');
+            const displayPages = document.getElementById('displayPages');
+            const wrapperPages = document.getElementById('wrapperPages');
+            const displayVenue = document.getElementById('displayVenue');
+            const wrapperVenue = document.getElementById('wrapperVenue');
+            const heroVenueWrapper = document.getElementById('heroVenueWrapper');
+
+            if (displayTitle) displayTitle.innerText = d.title || 'Untitled Manuscript';
+            if (wrapperTitle) wrapperTitle.innerText = d.title || 'Untitled Manuscript';
+
+            if (displayPages) displayPages.innerText = d.pages || 'N/A';
+            if (wrapperPages) wrapperPages.innerText = '📄 ' + (d.pages || 'N/A');
+
+            if (d.venue) {
+                if (displayVenue) displayVenue.innerText = d.venue;
+                if (wrapperVenue) wrapperVenue.innerText = '📍 ' + d.venue;
+                if (heroVenueWrapper) heroVenueWrapper.classList.remove('hidden');
+            } else {
+                if (heroVenueWrapper) heroVenueWrapper.classList.add('hidden');
+                if (wrapperVenue) wrapperVenue.innerText = '';
+            }
+        }
+
+        function resetMinesweeper() {
+            stopTimer();
+            state.timerSeconds = 0;
+            document.getElementById('timerDisplay').innerText = '00:00';
+
+            state.gameStarted = false;
+            state.gameOver = false;
+            state.gameWon = false;
+            state.flagsCount = 0;
+
+            document.getElementById('faceStatusBtn').innerText = '😊';
+            document.getElementById('emptyBarBanner').classList.add('hidden');
+            document.getElementById('gameOverBanner').classList.add('hidden');
+
+            initEmptyBoard();
+            renderBoard();
+            updateMinesCounter();
+        }
+
+        function initEmptyBoard() {
+            state.board = [];
+            for (let r = 0; r < state.rows; r++) {
+                const row = [];
+                for (let c = 0; c < state.cols; c++) {
+                    row.push({
+                        r: r,
+                        c: c,
+                        isMine: false,
+                        isRevealed: false,
+                        isFlagged: false,
+                        adjacentMines: 0
+                    });
+                }
+                state.board.push(row);
+            }
+        }
+
+        function generateMines(firstR, firstC) {
+            let placed = 0;
+            while (placed < state.mines) {
+                const r = Math.floor(Math.random() * state.rows);
+                const c = Math.floor(Math.random() * state.cols);
+
+                // Keep first click and its 8 neighbors safe!
+                const isFirstClickZone = Math.abs(r - firstR) <= 1 && Math.abs(c - firstC) <= 1;
+
+                if (!state.board[r][c].isMine && !isFirstClickZone) {
+                    state.board[r][c].isMine = true;
+                    placed++;
+                }
+            }
+
+            // Calculate adjacent mine counts
+            for (let r = 0; r < state.rows; r++) {
+                for (let c = 0; c < state.cols; c++) {
+                    if (state.board[r][c].isMine) continue;
+                    let count = 0;
+                    for (let dr = -1; dr <= 1; dr++) {
+                        for (let dc = -1; dc <= 1; dc++) {
+                            const nr = r + dr;
+                            const nc = c + dc;
+                            if (nr >= 0 && nr < state.rows && nc >= 0 && nc < state.cols) {
+                                if (state.board[nr][nc].isMine) count++;
+                            }
+                        }
+                    }
+                    state.board[r][c].adjacentMines = count;
+                }
+            }
+        }
+
+        function renderBoard() {
+            const grid = document.getElementById('chocolateGrid');
+            grid.innerHTML = '';
+
+            grid.style.gridTemplateColumns = 'repeat(' + state.cols + ', minmax(0, 1fr))';
+            grid.style.gridTemplateRows = 'repeat(' + state.rows + ', minmax(0, 1fr))';
+
+            for (let r = 0; r < state.rows; r++) {
+                for (let c = 0; c < state.cols; c++) {
+                    const cell = state.board[r][c];
+                    const square = document.createElement('div');
+                    square.className = 'choc-square rounded-lg cursor-pointer flex items-center justify-center font-extrabold text-sm select-none relative transition-all duration-150';
+                    square.dataset.r = r;
+                    square.dataset.c = c;
+
+                    // Disable right click context menu
+                    square.addEventListener('contextmenu', function(e) {
+                        e.preventDefault();
+                        handleCellRightClick(r, c);
+                    });
+
+                    square.addEventListener('click', function(e) {
+                        handleCellClick(r, c, e);
+                    });
+
+                    updateCellElement(square, cell);
+                    grid.appendChild(square);
+                }
+            }
+        }
+
+        function updateCellElement(el, cell) {
+            el.innerHTML = '';
+
+            if (cell.isRevealed) {
+                el.classList.add('revealed');
+
+                if (cell.isMine) {
+                    el.classList.add('revealed-mine');
+                    el.innerText = '🌶️';
+                } else if (cell.adjacentMines > 0) {
+                    const colors = [
+                        '', 
+                        'text-blue-600', 
+                        'text-emerald-600', 
+                        'text-red-600', 
+                        'text-indigo-900', 
+                        'text-amber-900', 
+                        'text-cyan-700', 
+                        'text-slate-900', 
+                        'text-pink-700'
+                    ];
+                    el.className += ' ' + colors[cell.adjacentMines];
+                    el.innerText = cell.adjacentMines;
+                } else {
+                    el.innerText = '';
+                }
+            } else {
+                el.classList.remove('revealed', 'revealed-mine');
+
+                if (cell.isFlagged) {
+                    el.innerText = '🚩';
+                } else {
+                    // Embossed subtle motif for unrevealed dark chocolate square
+                    el.innerHTML = '<svg class="w-3.5 h-3.5 text-amber-900/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+                        '<path d="M12 2v20M2 12h20M5 5l14 14M5 19L19 5"/>' +
+                        '</svg>';
+                }
+            }
+        }
+
+        function handleCellClick(r, c, event) {
+            if (state.gameOver || state.gameWon) return;
+
+            // Automatically peel wrapper if user clicks chocolate while wrapped
+            if (!state.isUnwrapped) {
+                peelWrapper();
+                return;
+            }
+
+            if (state.flagMode) {
+                handleCellRightClick(r, c);
+                return;
+            }
+
+            const cell = state.board[r][c];
+            if (cell.isFlagged || cell.isRevealed) return;
+
+            if (!state.gameStarted) {
+                state.gameStarted = true;
+                generateMines(r, c);
+                startTimer();
+            }
+
+            revealCell(r, c, event);
+        }
+
+        function handleCellRightClick(r, c) {
+            if (state.gameOver || state.gameWon || !state.isUnwrapped) return;
+
+            const cell = state.board[r][c];
+            if (cell.isRevealed) return;
+
+            cell.isFlagged = !cell.isFlagged;
+            if (cell.isFlagged) {
+                state.flagsCount++;
+                sfx.playFlag();
+            } else {
+                state.flagsCount--;
+            }
+
+            updateMinesCounter();
+            renderBoard();
+        }
+
+        function revealCell(r, c, event) {
+            const cell = state.board[r][c];
+            if (cell.isRevealed || cell.isFlagged) return;
+
+            cell.isRevealed = true;
+
+            if (cell.isMine) {
+                // Hit a mine! Game Over!
+                sfx.playExplosion();
+                state.gameOver = true;
+                stopTimer();
+                document.getElementById('faceStatusBtn').innerText = '😵';
+                document.getElementById('gameOverBanner').classList.remove('hidden');
+
+                // Reveal all mines
+                for (let i = 0; i < state.rows; i++) {
+                    for (let j = 0; j < state.cols; j++) {
+                        if (state.board[i][j].isMine) {
+                            state.board[i][j].isRevealed = true;
+                        }
+                    }
+                }
+                renderBoard();
+                return;
+            }
+
+            sfx.playCrunch();
+
+            // If empty cell, cascade reveal adjacent neighbors
+            if (cell.adjacentMines === 0) {
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        const nr = r + dr;
+                        const nc = c + dc;
+                        if (nr >= 0 && nr < state.rows && nc >= 0 && nc < state.cols) {
+                            if (!state.board[nr][nc].isRevealed) {
+                                revealCell(nr, nc);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (event && event.clientX) {
+                createConfettiBurst(event.clientX, event.clientY, 10);
+            }
+
+            renderBoard();
+            checkWinCondition();
+        }
+
+        function checkWinCondition() {
+            let unrevealedSafeCount = 0;
+            for (let r = 0; r < state.rows; r++) {
+                for (let c = 0; c < state.cols; c++) {
+                    const cell = state.board[r][c];
+                    if (!cell.isMine && !cell.isRevealed) {
+                        unrevealedSafeCount++;
+                    }
+                }
+            }
+
+            if (unrevealedSafeCount === 0) {
+                state.gameWon = true;
+                stopTimer();
+                document.getElementById('faceStatusBtn').innerText = '😎';
+                document.getElementById('emptyBarBanner').classList.remove('hidden');
+
+                sfx.playFanfare();
+                createConfettiBurst(window.innerWidth / 2, window.innerHeight / 2, 200);
+            }
+        }
+
+        function updateMinesCounter() {
+            const countSpan = document.getElementById('minesLeftCount');
+            const left = state.mines - state.flagsCount;
+            countSpan.innerText = (left < 10 && left >= 0 ? '0' : '') + left;
+        }
+
+        function startTimer() {
+            stopTimer();
+            state.timerInterval = setInterval(function() {
+                state.timerSeconds++;
+                const mins = Math.floor(state.timerSeconds / 60);
+                const secs = state.timerSeconds % 60;
+                document.getElementById('timerDisplay').innerText = 
+                    (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+        }
+
+        function triggerCelebration() {
+            sfx.playFanfare();
+
+            const btn = document.getElementById('submitBtn');
+            const rect = btn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            createConfettiBurst(centerX, centerY, 150);
+            setTimeout(function() {
+                createConfettiBurst(window.innerWidth * 0.2, window.innerHeight * 0.3, 80);
+                createConfettiBurst(window.innerWidth * 0.8, window.innerHeight * 0.3, 80);
+            }, 250);
+
+            const chocSec = document.getElementById('chocolateSection');
+            if (chocSec.classList.contains('hidden')) {
+                chocSec.classList.remove('hidden');
+                setTimeout(function() {
+                    chocSec.classList.remove('opacity-0');
+                    chocSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 50);
+            }
+        }
+
+        function peelWrapper() {
+            const foil = document.getElementById('foilOverlay');
+            const btn = document.getElementById('unwrapBtn');
+
+            sfx.playPeel();
+            createConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.5, 60);
+
+            if (!state.isUnwrapped) {
+                foil.style.transform = 'translateY(105%) rotate(-2deg)';
+                foil.style.opacity = '0.15';
+                foil.style.pointerEvents = 'none';
+                btn.innerText = ' Wrap Foil';
+                state.isUnwrapped = true;
+            } else {
+                foil.style.transform = 'translateY(0%) rotate(0deg)';
+                foil.style.opacity = '1';
+                foil.style.pointerEvents = 'auto';
+                btn.innerText = ' Peel Foil';
+                state.isUnwrapped = false;
+            }
+        }
+
+        function openCustomizeModal() {
+            document.getElementById('modalInputTitle').value = state.customData.title || '';
+            document.getElementById('modalInputPages').value = state.customData.pages || '';
+            document.getElementById('modalInputVenue').value = state.customData.venue || '';
+            document.getElementById('customizeModal').classList.remove('hidden');
+        }
+
+        function closeCustomizeModal() {
+            document.getElementById('customizeModal').classList.add('hidden');
+        }
+
+        function saveCustomization(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('modalInputTitle').value.trim();
+            const pages = document.getElementById('modalInputPages').value.trim();
+            const venue = document.getElementById('modalInputVenue').value.trim();
+
+            state.customData = { title: title, pages: pages, venue: venue };
+            applyCustomizationUI();
+            closeCustomizeModal();
+            sfx.playFanfare();
+        }
+
+        function clearCustomization() {
+            document.getElementById('modalInputTitle').value = '';
+            document.getElementById('modalInputPages').value = '';
+            document.getElementById('modalInputVenue').value = '';
+
+            state.customData = { title: '', pages: '', venue: '' };
+            applyCustomizationUI();
+            closeCustomizeModal();
+        }
+
+        // Initialize board on load
+        window.addEventListener('DOMContentLoaded', function() {
+            const foilOverlay = document.getElementById('foilOverlay');
+            foilOverlay.addEventListener('click', peelWrapper);
+            foilOverlay.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    peelWrapper();
+                }
+            });
+            resetMinesweeper();
+        });
+    </script>
+</body>
+</html>
